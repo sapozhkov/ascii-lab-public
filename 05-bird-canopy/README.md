@@ -15,6 +15,8 @@ A bird glides through a forest canopy and crosses the sun. Its wing throws a sha
 
 ## Run the renderer
 
+> **Heads-up.** This renderer is unoptimized and CPU-intensive. Running it locally? Good luck to your CPU.
+
 Tested on macOS with Python 3.9. Use a C++17 compiler as `c++` and FFmpeg with libx264 for video. Install the Python dependencies with `python3 -m pip install -r requirements.txt`. Run commands from this directory. The raster output uses Menlo on macOS or DejaVu Sans Mono when available. Pass `--font /path/to/mono.ttf` to select a font.
 
 ### Play in the terminal
