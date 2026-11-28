@@ -1,6 +1,6 @@
 # 05 · Bird in the Canopy
 
-[Scene page](https://sapozhkov.github.io/ascii-lab-public/05-bird-canopy/) · [Explore the model](model.html)
+[Watch on Instagram](https://www.instagram.com/p/DgSvRL2IqWI/) · [Scene page](https://sapozhkov.github.io/ascii-lab-public/05-bird-canopy/) · [Explore the model](model.html)
 
 A bird glides through a forest canopy and crosses the sun. Its wing throws a shadow through the mist, and slender gaps between the crowns let light through.
 
