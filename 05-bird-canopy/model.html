@@ -28,13 +28,23 @@ input[type=range] { display: block; width: 100%; height: 23px; margin: 5px 0 0; 
 :focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
 .layout { display: grid; grid-template-columns: minmax(195px, .85fr) minmax(0, 1.7fr); align-items: start; gap: 10px; }
 .plots { min-width: 0; display: grid; gap: 10px; }
-.views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 8px; }
+.flight-map-title { font-size: 17px; }
+.flight-map-caption { margin: 4px 0 10px; color: var(--muted); font-size: 13px; }
+.map-controls { justify-content: space-between; margin: 0 0 8px; }
+.map-views { display: inline-flex; gap: 4px; }
+.map-controls button { min-width: 0; min-height: 36px; }
+.map-views button { color: var(--muted); background: var(--plot); border: 1px solid var(--line); }
+.map-views button[aria-pressed="true"] { color: var(--text); border-color: var(--camera); }
+.map-controls .eclipse-jump { color: var(--bg); background: var(--sun); }
+.map-note { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.map-note strong { color: var(--text); }
 .video-title { justify-content: space-between; margin-bottom: 6px; }
 .stage { position: relative; aspect-ratio: 9 / 16; max-width: 350px; margin: auto; background: var(--plot); overflow: hidden; border-radius: 4px; }
 video, .overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
 video { object-fit: contain; }
 .overlay { pointer-events: none; }
 canvas.plot { display: block; width: 100%; height: 174px; border-radius: 4px; background: var(--plot); }
+canvas.flight-map { height: clamp(218px, 30vw, 284px); }
 .canopy-model .back { display: inline-block; margin-bottom: .9rem; }
 .canopy-model .model-readout { display: flex; gap: .8rem; margin: .35rem 0 .7rem; }
 .canopy-model .model-playback { top: .35rem; }
@@ -46,9 +56,6 @@ canvas.light { height: 170px; margin-top: 8px; }
 @media (max-width: 720px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .stage { max-width: 300px; }
-}
-@media (max-width: 460px) {
-  .views { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -83,19 +90,18 @@ canvas.light { height: 170px; margin-top: 8px; }
     </section>
 
     <div class="plots">
-      <section class="panel">
-        <h2>Camera orbit, bird path and sunlight</h2>
-        <div class="views">
-          <div><h3>Top view · X–Y</h3><canvas class="plot" id="top" role="img" aria-label="Top view of the forest"></canvas></div>
-          <div><h3>Side view · X–Z</h3><canvas class="plot" id="side" role="img" aria-label="Side view of the forest"></canvas></div>
+      <section class="panel" aria-labelledby="flight-map-title">
+        <h2 class="flight-map-title" id="flight-map-title">How the wing blocks the sun</h2>
+        <p class="flight-map-caption">Follow the sunlight toward the camera as the bird glides past.</p>
+        <div class="row map-controls">
+          <div class="map-views" role="group" aria-label="Map view">
+            <button type="button" data-map-view="side" aria-controls="flight-map" aria-pressed="true">Side view</button>
+            <button type="button" data-map-view="top" aria-controls="flight-map" aria-pressed="false">Top view</button>
+          </div>
+          <button type="button" class="eclipse-jump" id="eclipse-jump" hidden>Jump to wing shadow</button>
         </div>
-        <div class="legend">
-          <span><i style="--mark:var(--camera)"></i>Camera</span>
-          <span><i style="--mark:var(--bird)"></i>Bird</span>
-          <span><i style="--mark:var(--sun)"></i>Direct sun</span>
-          <span><i style="--mark:var(--partial)"></i>Partial shadow</span>
-          <span><i style="--mark:var(--shadow)"></i>Full shadow</span>
-        </div>
+        <canvas class="plot flight-map" id="flight-map" role="img" aria-label="Side view of the bird, camera and sunlight" aria-describedby="map-note"></canvas>
+        <p class="map-note" id="map-note"><strong id="map-state"></strong> <span id="map-explanation"></span></p>
       </section>
       <section class="panel">
         <h2>Visible solar disk</h2>
@@ -266,12 +272,18 @@ function createModelPlayer({ fps, frameCount, draw, video }) {
   const birdPath = frames.map(f => f.p);
   const birdPaths = data.flight_restart === undefined ? [birdPath] :
     [birdPath.slice(0, data.flight_restart), birdPath.slice(data.flight_restart)];
-  const positions = [...branchLines.flat(), ...cameraPath, ...birdPath];
-  const bounds = ['X', 'Y', 'Z'].map((name, i) => {
+  const positions = [...cameraPath, ...birdPath];
+  const bounds = [0, 1, 2].map(i => {
     const axis = positions.map(p => p[i]);
     const lo = Math.min(...axis), hi = Math.max(...axis);
-    return {name, center: (lo + hi) / 2, range: Math.max(0.1, hi - lo)};
+    return {center: (lo + hi) / 2, range: hi - lo};
   });
+  const map = $('flight-map');
+  const mapButtons = [...document.querySelectorAll('[data-map-view]')];
+  const mapAxes = {side: [0, 2], top: [0, 1]};
+  const eclipseFrames = frames.flatMap((frame, i) => frame.forest > .98 && frame.lens < .01 ? [i] : []);
+  const eclipseFrame = eclipseFrames[Math.floor((eclipseFrames.length - 1) / 2)];
+  let mapView = 'side';
   const states = {
     sun: ['Direct sun', color.sun], partial: ['Partial shadow', color.partial], shadow: ['Full shadow', color.shadow]
   };
@@ -323,30 +335,37 @@ function createModelPlayer({ fps, frameCount, draw, video }) {
     g.fillText(text, x, y);
   }
 
-  function scene(element, u, v, f, tint) {
-    const ctx = canvas(element);
+  function markerLabel(g, text, [x, y], tint, w, h, side) {
+    g.font = '600 12px system-ui, sans-serif';
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    const width = g.measureText(text).width + 12;
+    const offset = side ? (x + width + 12 < w ? 11 : -width - 11) : -width / 2;
+    const left = Math.max(4, Math.min(x + offset, w - width - 4));
+    const center = Math.max(12, Math.min(y, h - 12));
+    g.fillStyle = '#111b19';
+    g.fillRect(left, center - 10, width, 20);
+    g.fillStyle = tint;
+    g.fillText(text, left + 6, center);
+  }
+
+  function sunArrow(g, point, dx, dy) {
+    const [x, y] = point;
+    const [alongX, alongY] = [dx * 7, dy * 7];
+    trace(g, [[x + alongX - dy * 4, y + alongY + dx * 4], point,
+              [x + alongX + dy * 4, y + alongY - dx * 4]], color.sun, 2);
+  }
+
+  function scene(f) {
+    const ctx = canvas(map);
     if (!ctx) return;
     const {g, w, h} = ctx;
-    const left = 35, right = w - 14, top = 19, bottom = h - 24;
-    const mx = (left + right) / 2, my = (top + bottom) / 2;
+    const [u, v] = mapAxes[mapView];
     const U = bounds[u], V = bounds[v];
-    const scale = .86 * Math.min((right - left) / U.range, (bottom - top) / V.range);
-    const project = p => [mx + (p[u] - U.center) * scale, my - (p[v] - V.center) * scale];
+    const scale = Math.min((w - 52) / (U.range + 1.7), (h - 46) / (V.range + 1.8));
+    const project = p => [w / 2 + (p[u] - U.center) * scale, h / 2 - (p[v] - V.center) * scale];
 
-    for (const value of [0, .5, 1]) {
-      const x = left + value * (right - left), y = bottom - value * (bottom - top);
-      trace(g, [[x, top], [x, bottom]], color.line);
-      trace(g, [[left, y], [right, y]], color.line);
-      label(g, number(U.center + (x - mx) / scale), x, bottom + 13, 'center');
-      label(g, number(V.center + (my - y) / scale), left - 4, y + 4, 'right');
-    }
-    label(g, V.name + ' · m', left, 13);
-    label(g, U.name + ' · m', right, h - 2, 'right');
-
-    g.save();
-    g.beginPath();
-    g.rect(left, top, right - left, bottom - top);
-    g.clip();
+    g.globalAlpha = .44;
     g.strokeStyle = color.line;
     g.lineWidth = 1;
     g.beginPath();
@@ -356,18 +375,55 @@ function createModelPlayer({ fps, frameCount, draw, video }) {
     }
     g.stroke();
 
+    g.globalAlpha = .68;
+    trace(g, cameraPath.map(project), color.camera, 1.6, [3, 4]);
+    for (const path of birdPaths) trace(g, path.map(project), color.bird, 1.8);
+    g.globalAlpha = 1;
+
     const eye = project(f.eye);
-    const dx = sun[u], dy = -sun[v];
-    const length = Math.hypot(dx, dy);
-    if (length > 0) {
-      const reach = 2 * Math.hypot(w, h) / length;
-      trace(g, [eye, [eye[0] + dx * reach, eye[1] + dy * reach]], tint, 2, [4, 4]);
+    const bird = project(f.p);
+    const length = Math.hypot(sun[u], sun[v]);
+    const [dx, dy] = [sun[u] / length, -sun[v] / length];
+    const reach = Math.min((dx < 0 ? 22 - eye[0] : w - 22 - eye[0]) / dx,
+                           (dy < 0 ? 22 - eye[1] : h - 22 - eye[1]) / dy);
+    const onRay = distance => [eye[0] + dx * distance, eye[1] + dy * distance];
+    const source = onRay(reach);
+    const wingShadow = f.forest - f.lens > .02;
+    const wingDistance = (bird[0] - eye[0]) * dx + (bird[1] - eye[1]) * dy;
+    if (wingShadow && wingDistance > 0 && wingDistance < reach) {
+      const crossing = onRay(wingDistance);
+      trace(g, [source, crossing], color.sun, 2.7);
+      trace(g, [crossing, eye], color.shadow, 2.3, [4, 5]);
+      sunArrow(g, onRay((reach + wingDistance) / 2), dx, dy);
+    } else {
+      trace(g, [source, eye], color.sun, f.forest < .02 ? 1.7 : 2.7, f.forest < .02 ? [4, 5] : []);
+      sunArrow(g, onRay(reach * .65), dx, dy);
     }
-    trace(g, cameraPath.map(project), color.camera, 1.5);
-    for (const path of birdPaths) trace(g, path.map(project), color.bird, 1.7);
-    dot(g, eye, color.camera, 4);
-    dot(g, project(f.p), color.bird, 4);
-    g.restore();
+
+    dot(g, source, color.sun, 3.5);
+    dot(g, eye, color.camera, 6);
+    dot(g, bird, color.bird, 6);
+    markerLabel(g, 'Sunlight', source, color.sun, w, h, true);
+    markerLabel(g, 'Camera', [eye[0], eye[1] + 17], color.camera, w, h, false);
+    markerLabel(g, 'Bird', [bird[0], bird[1] + (mapView === 'side' ? 17 : -17)], color.bird, w, h, false);
+  }
+
+  function describeLight(f) {
+    const title = $('map-state');
+    const note = $('map-explanation');
+    if (f.forest - f.lens > .02) {
+      title.textContent = f.lens < .01 ? 'Wing blocks the sun.' : 'Wing crosses the sunlight.';
+      note.textContent = 'The dashed pink line marks the wing shadow toward the camera.';
+    } else if (f.forest < .02) {
+      title.textContent = 'Trees hide the sun.';
+      note.textContent = 'The canopy blocks the camera’s view of the solar disk.';
+    } else if (f.forest < .98) {
+      title.textContent = 'Trees partly hide the sun.';
+      note.textContent = 'Only part of the solar disk is visible from the camera.';
+    } else {
+      title.textContent = 'Sun in view.';
+      note.textContent = 'The camera can see the whole solar disk.';
+    }
   }
 
   function graph() {
@@ -428,8 +484,8 @@ function createModelPlayer({ fps, frameCount, draw, video }) {
     $('shadow-state').textContent = name;
     $('shadow-state').style.color = tint;
     for (const [key] of lightSeries) $(key + '-value').textContent = number(f[key] * 100) + ' %';
-    scene($('top'), 0, 1, f, tint);
-    scene($('side'), 0, 2, f, tint);
+    scene(f);
+    describeLight(f);
     graph();
     overlay(f);
   }
@@ -444,8 +500,20 @@ function createModelPlayer({ fps, frameCount, draw, video }) {
     fps, frameCount: frames.length, video,
     draw: (_seconds, frame) => { index = frame; draw(); },
   });
+  for (const button of mapButtons) button.addEventListener('click', () => {
+    mapView = button.dataset.mapView;
+    for (const option of mapButtons) option.setAttribute('aria-pressed', option === button);
+    map.setAttribute('aria-label', button.textContent + ' of the bird, camera and sunlight');
+    scene(frames[index]);
+  });
+  if (eclipseFrame !== undefined) {
+    const jump = $('eclipse-jump');
+    jump.hidden = false;
+    jump.textContent += ' · ' + (eclipseFrame / fps).toFixed(2) + ' s';
+    jump.addEventListener('click', () => player.seek(eclipseFrame));
+  }
   const resize = new ResizeObserver(player.redraw);
-  for (const element of [$('top'), $('side'), $('light'), bones]) resize.observe(element);
+  for (const element of [map, $('light'), bones]) resize.observe(element);
 })();
 </script>
 </body>
