@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A year in a lakeside orchard, drawn in colored characters. In this 42-second loop, the pond freezes and thaws and the same apple tree sheds its leaves and blooms again.">
+  <title>Four Seasons | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="A summer apple tree, a cottage, and a boat on the pond above a Python listing.">
+      <div class="scene-copy">
+        <span class="number">06</span>
+        <h1>Four Seasons</h1>
+        <p>A year in a lakeside orchard, drawn in colored characters. In this 42-second loop, the pond freezes and thaws and the same apple tree sheds its leaves and blooms again.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/06-four-seasons/four_seasons.py" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">37</span><span class="source-text">phase <span class="source-token--operator">=</span><wbr> <span class="source-token--number">2.</span><span class="source-token--operator">*</span><wbr>pi<span class="source-token--operator">*</span><wbr><span class="source-token--operator">(</span><span class="source-token--operator">(</span>state<span class="source-token--operator">.</span>edit_time<span class="source-token--operator">%</span><wbr><span class="source-token--number">42.</span><span class="source-token--operator">)</span><span class="source-token--operator">/</span><wbr><span class="source-token--number">21.</span><span class="source-token--operator">+</span><wbr><span class="source-token--number">.13</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">38</span><span class="source-text">weights <span class="source-token--operator">=</span><wbr> np<span class="source-token--operator">.</span><span class="source-token--function">array</span><span class="source-token--operator">(</span><span class="source-token--operator">(</span>state<span class="source-token--operator">.</span>autumn<span class="source-token--operator">,</span><wbr>state<span class="source-token--operator">.</span>winter<span class="source-token--operator">,</span><wbr>state<span class="source-token--operator">.</span>spring<span class="source-token--operator">,</span><wbr>state<span class="source-token--operator">.</span>summer<span class="source-token--operator">)</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">39</span><span class="source-text">dec <span class="source-token--operator">=</span><wbr> <span class="source-token--function">float</span><span class="source-token--operator">(</span>weights<span class="source-token--operator">@</span><span class="source-token--constant">DECLINATIONS</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">40</span><span class="source-text">hour <span class="source-token--operator">=</span><wbr> <span class="source-token--number">.69</span><span class="source-token--operator">*</span><wbr><span class="source-token--function">cos</span><span class="source-token--operator">(</span>phase<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">41</span><span class="source-text">up <span class="source-token--operator">=</span><wbr> <span class="source-token--function">sin</span><span class="source-token--operator">(</span><span class="source-token--constant">LATITUDE</span><span class="source-token--operator">)</span><span class="source-token--operator">*</span><wbr><span class="source-token--function">sin</span><span class="source-token--operator">(</span>dec<span class="source-token--operator">)</span><span class="source-token--operator">+</span><wbr><span class="source-token--function">cos</span><span class="source-token--operator">(</span><span class="source-token--constant">LATITUDE</span><span class="source-token--operator">)</span><span class="source-token--operator">*</span><wbr><span class="source-token--function">cos</span><span class="source-token--operator">(</span>dec<span class="source-token--operator">)</span><span class="source-token--operator">*</span><wbr><span class="source-token--function">cos</span><span class="source-token--operator">(</span>hour<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">42</span><span class="source-text">horizontal <span class="source-token--operator">=</span><wbr> np<span class="source-token--operator">.</span><span class="source-token--function">sqrt</span><span class="source-token--operator">(</span><span class="source-token--number">1.</span><span class="source-token--operator">-</span>up<span class="source-token--operator">*</span><wbr>up<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">43</span><span class="source-text">azimuth <span class="source-token--operator">=</span><wbr> <span class="source-token--number">.43</span><span class="source-token--operator">*</span><wbr>pi<span class="source-token--operator">*</span><wbr><span class="source-token--function">sin</span><span class="source-token--operator">(</span>phase<span class="source-token--operator">)</span></span></span></code></pre>
+          </a>
+          <a class="scene-card scene-card--model" href="model.html">
+  <span class="scene-card-header">
+    <span>Interactive model</span><strong>Explore the model</strong>
+  </span>
+  <span class="model-preview" style="--model-preview-position: center">
+    <img src="model-preview.webp" width="850" height="637" alt="The orchard plan, people, incoming sunlight, and seasonal model graphs.">
+  </span>
+</a>
+
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/DgYFPZOov1_/">Watch on Instagram</a>
+          <a href="model.html#scientific-references">Scientific references</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
