@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A marlin cuts through a school of sardines in a blue-lit ASCII scene. One sardine flutters on the tip of its bill before the marlin flicks it loose, catches it, and swims away.">
+  <title>Marlin and Sardines | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="A marlin carries a sardine on its bill beneath blue light rays and a school of silver fish">
+      <div class="scene-copy">
+        <span class="number">07</span>
+        <h1>Marlin and Sardines</h1>
+        <p>A marlin cuts through a school of sardines in a blue-lit ASCII scene. One sardine flutters on the tip of its bill before the marlin flicks it loose, catches it, and swims away.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/07-marlin/marlin.py" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">1</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">tail_reaction</span><span class="source-token--operator">(</span>sweep<span class="source-token--operator">,</span> slope<span class="source-token--operator">,</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">2</span><span class="source-text">                  advance<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">3</span><span class="source-text">    inflow <span class="source-token--operator">=</span> advance <span class="source-token--operator">*</span> slope</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">4</span><span class="source-text">    push <span class="source-token--operator">=</span> sweep<span class="source-token--operator">**</span><span class="source-token--number">2</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">5</span><span class="source-text">    loss <span class="source-token--operator">=</span> inflow<span class="source-token--operator">**</span><span class="source-token--number">2</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">6</span><span class="source-text">    <span class="source-token--keyword">return</span> <span class="source-token--number">.75</span> <span class="source-token--operator">*</span> <span class="source-token--operator">(</span>push <span class="source-token--operator">-</span> loss<span class="source-token--operator">)</span></span></span></code></pre>
+          </a>
+          <a class="scene-card scene-card--model" href="model.html">
+  <span class="scene-card-header">
+    <span>Interactive model</span><strong>Explore the model</strong>
+  </span>
+  <span class="model-preview" style="--model-preview-position: center 24%">
+    <img src="model-preview.webp" width="1080" height="508" alt="Marlin skeleton and sardine school in camera view">
+  </span>
+</a>
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/07-marlin/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/DgfZ-_EOYVn/">Watch on Instagram</a>
+          <a href="model.html#scientific-references">Scientific references</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Printable ASCII glyphs (codes 32–126) from the 8×16 SeaBIOS VGA font.
+SeaBIOS credits Joseph Gil's fntcol16 collection and identifies the individual fonts as public domain.
+https://github.com/coreboot/seabios/blob/81ec9ec0bcf45df11fb7f98339ec9036b546fca0/vgasrc/vgafonts.c

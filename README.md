@@ -9,6 +9,11 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
 <table>
   <tr>
     <td align="center">
+      <a href="07-marlin/"><img src="07-marlin/gallery.webp" width="144" height="144" alt="A marlin carries a sardine on its bill beneath blue light rays and a school of silver fish"></a><br>
+      <a href="07-marlin/"><strong>07 · Marlin and<br>Sardines</strong></a><br>
+      <a href="07-marlin/">Code&nbsp;and&nbsp;model</a>
+    </td>
+    <td align="center">
       <a href="06-four-seasons/"><img src="06-four-seasons/gallery.webp" width="144" height="144" alt="A summer orchard and a boat"></a><br>
       <a href="06-four-seasons/"><strong>06 · Four Seasons</strong></a><br>
       <a href="06-four-seasons/">Code&nbsp;and&nbsp;model</a>
@@ -23,13 +28,13 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
       <a href="04-lotus/"><strong>04 · Lotus</strong></a><br>
       <a href="04-lotus/">Code&nbsp;and&nbsp;model</a>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <a href="03-shark-intercept/"><img src="03-shark-intercept/gallery.webp" width="144" height="144" alt="Shark preview"></a><br>
       <a href="03-shark-intercept/"><strong>03 · Shark<br>intercept</strong></a><br>
       <a href="03-shark-intercept/">Code&nbsp;and&nbsp;model</a>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <a href="02-jellyfish-heart/"><img src="02-jellyfish-heart/gallery.webp" width="144" height="144" alt="Jellyfish preview"></a><br>
       <a href="02-jellyfish-heart/"><strong>02 · Jellyfish<br>heart</strong></a><br>
@@ -40,7 +45,6 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
       <a href="01-clownfish/"><strong>01 · Clownfish<br>&amp; anemone</strong></a><br>
       <a href="01-clownfish/">Code&nbsp;and&nbsp;model</a>
     </td>
-    <td></td>
     <td></td>
   </tr>
 </table>
