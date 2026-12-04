@@ -48,3 +48,11 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
     <td></td>
   </tr>
 </table>
+
+## License
+
+The original source code in this repository, including the code for the interactive models, is licensed under the [MIT License](LICENSE).
+
+Videos and preview images created by ASCII Lab and included in this repository are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). When sharing or adapting them, credit ASCII Lab, link to the license, and indicate any changes.
+
+Third-party materials retain their own terms.
