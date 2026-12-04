@@ -122,6 +122,20 @@ img { display: block; height: auto; width: 100%; }
   .scene-copy { grid-row: 1; }
 }
 
+.community-page h1 { font-size: clamp(1.875rem, 5vw, 3.25rem); }
+.community-projects { display: grid; gap: 1rem; max-width: 46rem; }
+.community-project {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--edge);
+  background: #101923;
+  scroll-margin-top: 1rem;
+}
+.community-project:target { border-color: var(--accent); }
+.community-meta { margin: .45rem 0 1rem; color: var(--muted); font-size: .875rem; }
+.community-project .actions { margin-bottom: 0; }
+.community-invite { margin: 1.5rem 0 0; }
+.community-related { color: var(--muted); font-size: .875rem; }
+
 .model-playback {
   position: sticky;
   top: 0;

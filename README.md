@@ -2,7 +2,7 @@
 
 Source code and interactive models for the procedural ASCII reels at [@ascii.lab](https://www.instagram.com/ascii.lab/).
 
-[Open the gallery](https://sapozhkov.github.io/ascii-lab-public/)
+[Open the gallery](https://sapozhkov.github.io/ascii-lab-public/) · [Community projects](https://sapozhkov.github.io/ascii-lab-public/community/)
 
 Each reel's README shows how to play the animation in a terminal, export a PNG frame at a chosen time, and render an MP4.
 
