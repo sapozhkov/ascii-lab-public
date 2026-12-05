@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An amber bathyscaphe descends under a basalt arch, sweeping its lamps across a dark cavern rendered in ASCII.">
+  <title>Basalt Arch | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="An amber ASCII bathyscaphe lights blue basalt ribs in an underwater cavern">
+      <div class="scene-copy">
+        <span class="number">08</span>
+        <h1>Basalt Arch</h1>
+        <p>An amber bathyscaphe descends under a basalt arch, sweeping its lamps across a dark cavern rendered in ASCII.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/08-basalt-arch/basalt_scene/render.py#L272-L276" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">272</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">phase_term</span><span class="source-token--operator">(</span>axis<span class="source-token--operator">,</span> offset<span class="source-token--operator">,</span> lamp<span class="source-token--operator">=</span><span class="source-token--number">0</span><span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">273</span><span class="source-text">    separation <span class="source-token--operator">=</span> <span class="source-token--function">norm</span><span class="source-token--operator">(</span>offset<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">274</span><span class="source-text">    angle <span class="source-token--operator">=</span> np<span class="source-token--operator">.</span><span class="source-token--function">sum</span><span class="source-token--operator">(</span><span class="source-token--function">unit</span><span class="source-token--operator">(</span>offset<span class="source-token--operator">)</span><span class="source-token--operator">*</span>axis<span class="source-token--operator">,</span> axis<span class="source-token--operator">=</span><span class="source-token--operator">-</span><span class="source-token--number">1</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">275</span><span class="source-text">    profile <span class="source-token--operator">=</span> <span class="source-token--function">smooth</span><span class="source-token--operator">(</span><span class="source-token--constant">LAMP_EDGE</span><span class="source-token--operator">[</span>lamp<span class="source-token--operator">]</span><span class="source-token--operator">,</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true"></span><span class="source-text">         <span class="source-token--number">.995</span><span class="source-token--operator">,</span> angle<span class="source-token--operator">)</span><span class="source-token--operator">**</span><span class="source-token--constant">LAMP_FEATHER</span><span class="source-token--operator">[</span>lamp<span class="source-token--operator">]</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">276</span><span class="source-text">    <span class="source-token--keyword">return</span> <span class="source-token--constant">LAMP_POWER</span><span class="source-token--operator">[</span>lamp<span class="source-token--operator">]</span><span class="source-token--operator">*</span>profile<span class="source-token--operator">,</span> separation</span></span></code></pre>
+          </a>
+          <a class="scene-card scene-card--model" href="model.html">
+  <span class="scene-card-header">
+    <span>Interactive model</span><strong>Explore the model</strong>
+  </span>
+  <span class="model-preview" style="--model-preview-position: center 52%">
+    <img src="model-preview.webp" width="960" height="578" alt="Plot of the bathyscaphe route and the lamp rays in a basalt cavern">
+  </span>
+</a>
+
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/08-basalt-arch/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/p/DglGclsOgLl/">Watch on Instagram</a>
+          <a href="model.html#scientific-references">Scientific references</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
