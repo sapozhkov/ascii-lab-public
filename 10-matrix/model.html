@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix Corridor Model | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    .model-intro { max-width: 63ch; }
+    .model-views { margin: 1rem 0; }
+    .view-labels { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .view-labels span { padding: .45rem .65rem; color: #b9d4cd; }
+    .model-image { display: block; width: 100%; height: auto; border-radius: .45rem; }
+    .model-views figcaption { margin-top: .55rem; color: #a5bab5; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="index.html">Back to the release</a>
+    <h1>Matrix Corridor Model</h1>
+    <p class="model-intro">The same camera and geometry feed both views. On the left, the shaded surfaces show the corridor, the cable and the three posed figures. On the right, animated glyphs run across those surfaces.</p>
+    <a class="model-references-link" href="#scientific-references">Scientific references</a>
+    <section class="model-playback" aria-label="Playback">
+  <div class="model-transport">
+    <button data-model-play type="button">Play</button>
+    <output data-model-time for="model-timeline">0.00 s</output>
+  </div>
+  <input data-model-slider id="model-timeline" type="range" min="0" step="1" value="0" aria-label="Scene timeline">
+  <p data-model-status role="status" hidden></p>
+</section>
+
+    <figure class="model-views">
+      <div class="view-labels"><span>3D geometry</span><span>ASCII render</span></div>
+      <canvas class="model-image" id="matrix-view" width="400" height="240"
+        aria-label="Side-by-side shaded geometry and ASCII render of the corridor"></canvas>
+      <figcaption id="matrix-phase">Baked samples from the renderer at two frames per second.</figcaption>
+    </figure>
+    <section class="model-references" id="scientific-references" aria-labelledby="references-title">
+  <h2 id="references-title">Scientific references</h2>
+<p class="research-note">The corridor uses posture recorded by the CMU Graphics Lab and a head mesh adapted from MakeHuman. The artist set the camera, placement, light and glyph timing.</p>
+<ul class="research-sources">
+  <li>The three agents use separate time offsets and gains from the same capture.
+    <a href="https://mocap.cs.cmu.edu/search.php?subjectnumber=139" target="_blank" rel="noopener">CMU Graphics Lab Motion Capture Database, subject 139, trial 02</a></li>
+  <li>The characters' head geometry is adapted from the CC0 base mesh.
+    <a href="https://static.makehumancommunity.org/about/license.html" target="_blank" rel="noopener">MakeHuman Community asset license</a></li>
+</ul>
+</section>
+  </main>
+  <script>
+    function createModelPlayer({ fps, frameCount, draw, video }) {
+  const play = document.querySelector('[data-model-play]');
+  const slider = document.querySelector('[data-model-slider]');
+  const time = document.querySelector('[data-model-time]');
+  const status = document.querySelector('[data-model-status]');
+  const duration = frameCount / fps;
+  const clampFrame = frame => Math.max(0, Math.min(frameCount - 1, frame));
+  const frameAt = seconds => Math.floor(seconds * fps + 0.0001);
+  slider.max = frameCount - 1;
+
+  let seconds = 0;
+  let frame = 0;
+  let animation = null;
+
+  function show(nextSeconds, nextFrame) {
+    seconds = nextSeconds;
+    frame = nextFrame;
+    slider.value = String(frame);
+    time.textContent = seconds.toFixed(2) + ' s';
+    slider.setAttribute('aria-valuetext', seconds.toFixed(2) + ' seconds');
+    draw(seconds, frame);
+  }
+
+  function showVideoFrame(nextFrame) {
+    nextFrame = clampFrame(nextFrame);
+    if (nextFrame !== frame) show(nextFrame / fps, nextFrame);
+  }
+
+  function stopAnimation() {
+    if (animation !== null) cancelAnimationFrame(animation);
+    animation = null;
+    play.textContent = 'Play';
+  }
+
+  function seekVideo() {
+    // Seek just inside the frame, away from the boundary between two frames.
+    if (video.readyState >= 1) video.currentTime = (frame + 0.15) / fps;
+  }
+
+  function seek(nextFrame) {
+    nextFrame = clampFrame(Math.round(nextFrame));
+    if (video) video.pause();
+    else stopAnimation();
+    show(nextFrame / fps, nextFrame);
+    if (video) seekVideo();
+  }
+
+  function report(message) {
+    status.textContent = message;
+    status.hidden = false;
+  }
+
+  function bindVideo() {
+    video.loop = true;
+    const ready = () => {
+      play.disabled = false;
+      if (frame !== 0) seekVideo();
+    };
+    const failed = () => {
+      stopAnimation();
+      play.disabled = true;
+      report('The ASCII clip could not load. You can still scrub the model.');
+    };
+    play.disabled = true;
+    video.addEventListener('loadedmetadata', ready);
+    video.addEventListener('error', failed);
+    video.addEventListener('play', () => { play.textContent = 'Pause'; });
+    video.addEventListener('pause', stopAnimation);
+    play.addEventListener('click', async () => {
+      if (play.disabled) return;
+      if (!video.paused) {
+        video.pause();
+        return;
+      }
+      try {
+        await video.play();
+        status.hidden = true;
+      } catch {
+        report('Playback could not start. Try Play again or use the timeline.');
+      }
+    });
+
+    if (video.requestVideoFrameCallback) {
+      const present = (_now, { mediaTime }) => {
+        if (!video.seeking && !video.paused) showVideoFrame(Math.round(mediaTime * fps));
+        video.requestVideoFrameCallback(present);
+      };
+      video.requestVideoFrameCallback(present);
+    } else {
+      const tick = () => {
+        if (!video.seeking) showVideoFrame(frameAt(video.currentTime));
+        animation = requestAnimationFrame(tick);
+      };
+      video.addEventListener('play', () => { animation = requestAnimationFrame(tick); });
+    }
+    if (video.readyState >= 1) ready();
+    if (video.error) failed();
+  }
+
+  function bindSimulation() {
+    let started;
+    let origin;
+    const tick = now => {
+      const elapsed = (origin + Math.max(0, now - started) / 1000) % duration;
+      show(elapsed, clampFrame(frameAt(elapsed)));
+      animation = requestAnimationFrame(tick);
+    };
+    play.addEventListener('click', () => {
+      if (animation !== null) {
+        stopAnimation();
+        return;
+      }
+      origin = seconds;
+      started = performance.now();
+      play.textContent = 'Pause';
+      animation = requestAnimationFrame(tick);
+    });
+  }
+
+  slider.addEventListener('input', () => seek(Number(slider.value)));
+  show(0, 0);
+  if (video) bindVideo();
+  else bindSimulation();
+
+  return { seek, redraw: () => draw(seconds, frame) };
+}
+
+    const canvas = document.querySelector('#matrix-view');
+    const ctx = canvas.getContext('2d');
+    const phase = document.querySelector('#matrix-phase');
+    const atlas = new Image();
+    function draw(seconds, frame) {
+      if (!atlas.complete || !atlas.naturalWidth) return;
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(atlas, (frame % 6) * w, Math.floor(frame / 6) * h, w, h, 0, 0, w, h);
+      const label = seconds >= 9.35 ? 'Running code' : seconds >= 1.08 ? 'Code reveal' : 'Optical view';
+      phase.textContent = label + ' · Both views use the same scene time. Sampled at 2 fps.';
+      canvas.dataset.frame = String(frame);
+    }
+    const player = createModelPlayer({ fps: 2, frameCount: 24, draw });
+    atlas.onload = () => player.seek(19);
+    atlas.onerror = () => { phase.textContent = 'The model samples could not be loaded.'; };
+    atlas.src = 'model-frames.webp';
+  </script>
+</body>
+</html>

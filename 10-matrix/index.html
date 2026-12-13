@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three figures and a hotel corridor turn into falling glyphs. The renderer reproduces the procedural corridor segment of the Instagram reel.">
+  <title>Matrix Corridor | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../index.html">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="Three agents stand in a corridor lit by green streams of glyphs">
+      <div class="scene-copy">
+        <span class="number">10</span>
+        <h1>Matrix Corridor</h1>
+        <p>Three figures and a hotel corridor turn into falling glyphs. The renderer reproduces the procedural corridor segment of the Instagram reel.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/10-matrix/matrix.py" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">21</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">surface_glyphs</span><span class="source-token--operator">(</span>view<span class="source-token--operator">,</span> atlas<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">22</span><span class="source-text">    col <span class="source-token--operator">=</span> view<span class="source-token--operator">.</span>column_key <span class="source-token--operator">*</span> <span class="source-token--number">149</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">23</span><span class="source-text">    col <span class="source-token--operator">=</span> col <span class="source-token--operator">+</span> view<span class="source-token--operator">.</span>column</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">24</span><span class="source-text">    ids <span class="source-token--operator">=</span> <span class="source-token--function">hash_cells</span><span class="source-token--operator">(</span>col<span class="source-token--operator">,</span> view<span class="source-token--operator">.</span>row<span class="source-token--operator">,</span> <span class="source-token--number">1786</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">25</span><span class="source-text">    y<span class="source-token--operator">,</span> x <span class="source-token--operator">=</span> view<span class="source-token--operator">.</span>atlas_y<span class="source-token--operator">,</span> view<span class="source-token--operator">.</span>atlas_x</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">26</span><span class="source-text">    <span class="source-token--keyword">return</span> atlas<span class="source-token--operator">[</span>ids <span class="source-token--operator">%</span> <span class="source-token--function">len</span><span class="source-token--operator">(</span>atlas<span class="source-token--operator">)</span><span class="source-token--operator">,</span> y<span class="source-token--operator">,</span> x<span class="source-token--operator">]</span></span></span></code></pre>
+          </a>
+          <a class="scene-card scene-card--model" href="model.html">
+  <span class="scene-card-header">
+    <span>Interactive model</span><strong>Explore the model</strong>
+  </span>
+  <span class="model-preview" style="--model-preview-position: center 52%">
+    <img src="model-preview.webp" width="400" height="240" alt="Shaded corridor geometry beside the same camera view in ASCII">
+  </span>
+</a>
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/10-matrix/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/Dg0t65YtM8R/">Watch on Instagram</a>
+          <a href="model.html#scientific-references">Scientific references</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
