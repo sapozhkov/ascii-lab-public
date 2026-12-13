@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An ASCII humpback twists out of the water and falls back in. The code and interactive model show how its motion, foam and spray were built.">
+  <title>Whale Breach | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="release.css">
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../index.html">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="A humpback whale made of ASCII characters rolls above blue water">
+      <div class="scene-copy">
+        <span class="number">09</span>
+        <h1>Whale Breach</h1>
+        <p>An ASCII humpback twists out of the water and falls back in. The code and interactive model show how its motion, foam and spray were built.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/09-whale/whale.py" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">1781</span><span class="source-text">    <span class="source-token--keyword">def</span> <span class="source-token--function">_fall</span><span class="source-token--operator">(</span>self<span class="source-token--operator">,</span> dt<span class="source-token--operator">,</span> t<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">1782</span><span class="source-text">        <span class="source-token--keyword">if</span> <span class="source-token--keyword">not</span> <span class="source-token--function">len</span><span class="source-token--operator">(</span>self<span class="source-token--operator">.</span>_xyz<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">1783</span><span class="source-text">            <span class="source-token--keyword">return</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">1784</span><span class="source-text">        self<span class="source-token--operator">.</span>_xyz <span class="source-token--operator">+=</span> self<span class="source-token--operator">.</span>_velocity <span class="source-token--operator">*</span> dt</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">1785</span><span class="source-text">        self<span class="source-token--operator">.</span>_xyz<span class="source-token--operator">[</span><span class="source-token--operator">:</span><span class="source-token--operator">,</span> <span class="source-token--number">2</span><span class="source-token--operator">]</span> <span class="source-token--operator">-=</span> <span class="source-token--number">0.5</span> <span class="source-token--operator">*</span> <span class="source-token--constant">G</span> <span class="source-token--operator">*</span> dt<span class="source-token--operator">**</span><span class="source-token--number">2</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">1786</span><span class="source-text">        self<span class="source-token--operator">.</span>_velocity<span class="source-token--operator">[</span><span class="source-token--operator">:</span><span class="source-token--operator">,</span> <span class="source-token--number">2</span><span class="source-token--operator">]</span> <span class="source-token--operator">-=</span> <span class="source-token--constant">G</span> <span class="source-token--operator">*</span> dt</span></span></code></pre>
+          </a>
+          <a class="scene-card scene-card--model" href="model.html">
+  <span class="scene-card-header">
+    <span>Interactive model</span><strong>Explore the model</strong>
+  </span>
+  <span class="model-preview" style="--model-preview-position: center">
+    <img src="model-preview.webp" width="1080" height="508" alt="Whale body and fins shown as a wireframe above the waterline">
+  </span>
+</a>
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="run.html#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/DgsRoYuuG1D/">Watch on Instagram</a>
+          <a href="model.html#scientific-references">Scientific references</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+@media (max-width: 23rem) {
+  .scene-cards--listing .source-preview { font-size: 0.6rem; }
+  .scene-cards--listing .source-text { letter-spacing: -0.025em; }
+}
+
+.run-guide pre {
+  padding: .85rem 1rem;
+  overflow: auto;
+  background: #101821;
+  border: 1px solid var(--edge);
+}

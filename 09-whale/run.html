@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run Whale Breach | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="release.css">
+</head>
+<body>
+  <main class="shell run-guide">
+    <a class="back" href="index.html">Back to Whale Breach</a>
+    <h1 id="run-the-renderer">Run the renderer</h1>
+    <p class="intro">Run these commands from the <code>09-whale</code> directory. Use Python 3.9–3.12, a C compiler, and Menlo or DejaVu Sans Mono. MP4 export also needs FFmpeg with H.264 and AAC encoding.</p>
+    <section aria-labelledby="setup">
+      <h2 id="setup">Set up the environment</h2>
+      <pre><code>python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt</code></pre>
+    </section>
+    <section aria-labelledby="commands">
+      <h2 id="commands">Play or export the scene</h2>
+      <p>Play the animation in a true-color terminal.</p>
+      <pre><code>python3 whale.py terminal</code></pre>
+      <p>Write a PNG at 4.08 seconds.</p>
+      <pre><code>python3 whale.py frame --at 4.08 --output whale-frame.png</code></pre>
+      <p>Render the 13-second scene as an MP4.</p>
+      <pre><code>python3 whale.py render --output whale.mp4</code></pre>
+    </section>
+    <nav class="actions" aria-label="Release files">
+      <a href="README.md">README and credits</a>
+      <a href="whale.py">Renderer source</a>
+    </nav>
+  </main>
+</body>
+</html>

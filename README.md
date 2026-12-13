@@ -9,6 +9,11 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
 <table>
   <tr>
     <td align="center">
+      <a href="09-whale/"><img src="09-whale/gallery.webp" width="144" height="144" alt="A humpback whale made of ASCII characters rolls above blue water"></a><br>
+      <a href="09-whale/"><strong>09 · Whale Breach</strong></a><br>
+      <a href="09-whale/">Code&nbsp;and&nbsp;model</a>
+    </td>
+    <td align="center">
       <a href="08-basalt-arch/"><img src="08-basalt-arch/gallery.webp" width="144" height="144" alt="An amber ASCII bathyscaphe lights blue basalt ribs in an underwater cavern"></a><br>
       <a href="08-basalt-arch/"><strong>08 · Basalt Arch</strong></a><br>
       <a href="08-basalt-arch/">Code&nbsp;and&nbsp;model</a>
@@ -23,13 +28,13 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
       <a href="06-four-seasons/"><strong>06 · Four Seasons</strong></a><br>
       <a href="06-four-seasons/">Code&nbsp;and&nbsp;model</a>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <a href="05-bird-canopy/"><img src="05-bird-canopy/gallery.webp" width="144" height="144" alt="Bird in the Canopy preview"></a><br>
       <a href="05-bird-canopy/"><strong>05 · Bird in<br>the Canopy</strong></a><br>
       <a href="05-bird-canopy/">Code&nbsp;and&nbsp;model</a>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <a href="04-lotus/"><img src="04-lotus/gallery.webp" width="144" height="144" alt="Lotus preview"></a><br>
       <a href="04-lotus/"><strong>04 · Lotus</strong></a><br>
@@ -45,6 +50,8 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
       <a href="02-jellyfish-heart/"><strong>02 · Jellyfish<br>heart</strong></a><br>
       <a href="02-jellyfish-heart/">Code&nbsp;and&nbsp;model</a>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <a href="01-clownfish/"><img src="01-clownfish/gallery.webp" width="144" height="144" alt="Clownfish preview"></a><br>
       <a href="01-clownfish/"><strong>01 · Clownfish<br>&amp; anemone</strong></a><br>
