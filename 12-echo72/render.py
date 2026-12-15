@@ -1,4 +1,4 @@
-"""Echo Chase. Play a character grid or render the full vertical layout."""
+"""Clicker. Play a character grid or render the full vertical layout."""
 import argparse
 from functools import lru_cache, partial
 from unittest.mock import patch

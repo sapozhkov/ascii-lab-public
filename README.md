@@ -10,7 +10,7 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
   <tr>
     <td align="center">
       <a href="12-echo72/"><img src="12-echo72/gallery.webp" width="144" height="144" alt="An amber ASCII portrait of a listener with fan-shaped growths covering its eyes"></a><br>
-      <a href="12-echo72/"><strong>12 · Echo Chase</strong></a><br>
+      <a href="12-echo72/"><strong>12 · Clicker</strong></a><br>
       <a href="12-echo72/">Code&nbsp;and&nbsp;model</a>
     </td>
     <td align="center">

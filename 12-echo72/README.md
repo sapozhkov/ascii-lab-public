@@ -1,4 +1,4 @@
-# 12 · Echo Chase
+# 12 · Clicker
 
 [Watch on Instagram](https://www.instagram.com/p/Dg-CZxGNVVI/) · [Scene page](https://sapozhkov.github.io/ascii-lab-public/12-echo72/) · [Explore the model](https://sapozhkov.github.io/ascii-lab-public/12-echo72/model.html)
 
