@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A click reveals a doorway. Two sets of footsteps lead you down the corridor. When the runners go quiet, the walls disappear.">
+  <title>Echo Chase | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../index.html">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="An amber ASCII portrait of a listener with fan-shaped growths covering its eyes">
+      <div class="scene-copy">
+        <span class="number">12</span>
+        <h1>Echo Chase</h1>
+        <p>A click reveals a doorway. Two sets of footsteps lead you down the corridor. When the runners go quiet, the walls disappear.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/12-echo72/render.py" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">31</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">step_spread</span><span class="source-token--operator">(</span>t<span class="source-token--operator">,</span> d<span class="source-token--operator">,</span> floor<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">32</span><span class="source-text">    gain <span class="source-token--operator">=</span> <span class="source-token--number">1</span> <span class="source-token--operator">/</span> <span class="source-token--operator">(</span><span class="source-token--number">1</span> <span class="source-token--operator">+</span> <span class="source-token--operator">(</span>d<span class="source-token--operator">/</span><span class="source-token--number">3.25</span><span class="source-token--operator">)</span><span class="source-token--operator">**</span><span class="source-token--number">2</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">33</span><span class="source-text">    near <span class="source-token--operator">=</span> <span class="source-token--function">exp</span><span class="source-token--operator">(</span><span class="source-token--operator">-</span><span class="source-token--number">.5</span><span class="source-token--operator">*</span><span class="source-token--operator">(</span>d<span class="source-token--operator">/</span><span class="source-token--number">1.15</span><span class="source-token--operator">)</span><span class="source-token--operator">**</span><span class="source-token--number">2</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">34</span><span class="source-text">    gain <span class="source-token--operator">*=</span> <span class="source-token--number">1</span> <span class="source-token--operator">+</span> <span class="source-token--number">.75</span><span class="source-token--operator">*</span>floor<span class="source-token--operator">*</span>near</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">35</span><span class="source-text">    k <span class="source-token--operator">=</span> <span class="source-token--function">clip</span><span class="source-token--operator">(</span><span class="source-token--operator">(</span>t<span class="source-token--operator">-</span><span class="source-token--number">13.2</span><span class="source-token--operator">)</span><span class="source-token--operator">/</span><span class="source-token--number">.16</span><span class="source-token--operator">,</span><span class="source-token--number">0</span><span class="source-token--operator">,</span><span class="source-token--number">1</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">36</span><span class="source-text">    <span class="source-token--keyword">return</span> <span class="source-token--number">1</span> <span class="source-token--operator">+</span> k<span class="source-token--operator">*</span><span class="source-token--operator">(</span>gain <span class="source-token--operator">-</span> <span class="source-token--number">1</span><span class="source-token--operator">)</span></span></span></code></pre>
+          </a>
+          <a class="scene-card scene-card--model" href="model.html">
+            <span class="scene-card-header">
+              <span>Interactive model</span><strong>Explore the model</strong>
+            </span>
+            <span class="model-preview" style="--model-preview-position: center 14%">
+              <img src="model-preview.webp" width="1284" height="572" alt="A gold path bounces off the wall between a runner and the listener">
+            </span>
+          </a>
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/12-echo72/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/p/Dg-CZxGNVVI/">Watch on Instagram</a>
+          <a href="model.html#scientific-references">Scientific references</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
