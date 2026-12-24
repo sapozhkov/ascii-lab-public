@@ -9,10 +9,27 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
 <table>
   <tr>
     <td align="center">
+      <a href="15-castle-lake/"><img src="15-castle-lake/gallery.webp" width="144" height="144" alt="Lanterns on the lake below a moonlit castle"></a><br>
+      <a href="15-castle-lake/"><strong>15 · Castle Lake</strong></a><br>
+      <a href="15-castle-lake/">Code</a>
+    </td>
+    <td align="center">
+      <a href="14-night-drift/"><img src="14-night-drift/gallery.webp" width="144" height="144" alt="A yellow ASCII Mazda RX-7 sliding through a wet bend with twin red trails behind it."></a><br>
+      <a href="14-night-drift/"><strong>14 · Night Drift</strong></a><br>
+      <a href="14-night-drift/">Code</a>
+    </td>
+    <td align="center">
+      <a href="13-motorcycle-ride/"><img src="13-motorcycle-ride/gallery.webp" width="144" height="144" alt="A bearded rider on a red cruiser passes sandstone cliffs in warm light"></a><br>
+      <a href="13-motorcycle-ride/"><strong>13 · Motorcycle Ride</strong></a><br>
+      <a href="13-motorcycle-ride/">Code</a>
+    </td>
+    <td align="center">
       <a href="12-echo72/"><img src="12-echo72/gallery.webp" width="144" height="144" alt="An amber ASCII portrait of a listener with fan-shaped growths covering its eyes"></a><br>
       <a href="12-echo72/"><strong>12 · Clicker</strong></a><br>
       <a href="12-echo72/">Code&nbsp;and&nbsp;model</a>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <a href="11-heart-matrix/"><img src="11-heart-matrix/gallery.webp" width="144" height="144" alt="A green ASCII heart with a gold rim next to the words LOVE YOU in falling green code"></a><br>
       <a href="11-heart-matrix/"><strong>11 · Heart Matrix</strong></a><br>
@@ -21,20 +38,20 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
     <td align="center">
       <a href="10-matrix/"><img src="10-matrix/gallery.webp" width="144" height="144" alt="Three agents stand in a corridor lit by green streams of glyphs"></a><br>
       <a href="10-matrix/"><strong>10 · Matrix Corridor</strong></a><br>
-      <a href="10-matrix/">Code&nbsp;and&nbsp;model</a>
+      <a href="10-matrix/">Code</a>
     </td>
     <td align="center">
       <a href="09-whale/"><img src="09-whale/gallery.webp" width="144" height="144" alt="A humpback whale made of ASCII characters rolls above blue water"></a><br>
       <a href="09-whale/"><strong>09 · Whale Breach</strong></a><br>
       <a href="09-whale/">Code&nbsp;and&nbsp;model</a>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <a href="08-basalt-arch/"><img src="08-basalt-arch/gallery.webp" width="144" height="144" alt="An amber ASCII bathyscaphe lights blue basalt ribs in an underwater cavern"></a><br>
       <a href="08-basalt-arch/"><strong>08 · Basalt Arch</strong></a><br>
       <a href="08-basalt-arch/">Code&nbsp;and&nbsp;model</a>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <a href="07-marlin/"><img src="07-marlin/gallery.webp" width="144" height="144" alt="A marlin carries a sardine on its bill beneath blue light rays and a school of silver fish"></a><br>
       <a href="07-marlin/"><strong>07 · Marlin and<br>Sardines</strong></a><br>
@@ -50,13 +67,13 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
       <a href="05-bird-canopy/"><strong>05 · Bird in<br>the Canopy</strong></a><br>
       <a href="05-bird-canopy/">Code&nbsp;and&nbsp;model</a>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <a href="04-lotus/"><img src="04-lotus/gallery.webp" width="144" height="144" alt="Lotus preview"></a><br>
       <a href="04-lotus/"><strong>04 · Lotus</strong></a><br>
       <a href="04-lotus/">Code&nbsp;and&nbsp;model</a>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <a href="03-shark-intercept/"><img src="03-shark-intercept/gallery.webp" width="144" height="144" alt="Shark preview"></a><br>
       <a href="03-shark-intercept/"><strong>03 · Shark<br>intercept</strong></a><br>

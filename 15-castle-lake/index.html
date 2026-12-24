@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Six lanterns cross the lake. A wave rocks the nearest boat and sends a ripple through the blue light. Watch the dock as the castle comes into view.">
+  <title>Castle Lake | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../index.html">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="Six boats approaching a castle under a blue moonlit sky">
+      <div class="scene-copy">
+        <span class="number">15</span>
+        <h1>Castle Lake</h1>
+        <p>Six lanterns cross the lake. A wave rocks the nearest boat and sends a ripple through the blue light. Watch the dock as the castle comes into view.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/15-castle-lake/render.py" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">22</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">expose</span><span class="source-token--operator">(</span>y<span class="source-token--operator">,</span> ink<span class="source-token--operator">,</span> halo<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">23</span><span class="source-text">    level <span class="source-token--operator">=</span> y <span class="source-token--operator">/</span> <span class="source-token--number">.765</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">24</span><span class="source-text">    base <span class="source-token--operator">=</span> <span class="source-token--number">1</span> <span class="source-token--operator">-</span> level<span class="source-token--operator">**</span><span class="source-token--number">2</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">25</span><span class="source-text">    fog <span class="source-token--operator">=</span> base<span class="source-token--operator">.</span><span class="source-token--function">clip</span><span class="source-token--operator">(</span><span class="source-token--number">0</span><span class="source-token--operator">)</span><span class="source-token--operator">**</span><span class="source-token--number">2</span> <span class="source-token--operator">*</span> halo</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">26</span><span class="source-text">    k <span class="source-token--operator">=</span> fog <span class="source-token--operator">*</span> <span class="source-token--operator">(</span><span class="source-token--number">1</span> <span class="source-token--operator">-</span> <span class="source-token--number">.4</span><span class="source-token--operator">*</span>ink<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">27</span><span class="source-text">    <span class="source-token--keyword">return</span> np<span class="source-token--operator">.</span><span class="source-token--function">exp2</span><span class="source-token--operator">(</span><span class="source-token--operator">-</span><span class="source-token--number">1.8</span><span class="source-token--operator">*</span>k<span class="source-token--operator">)</span></span></span></code></pre>
+          </a>
+
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/15-castle-lake/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/DhVebo7hh1v/">Watch on Instagram</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

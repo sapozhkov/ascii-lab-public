@@ -1,0 +1,3 @@
+@media (max-width: 21rem) {
+  .scene-cards--listing .source-preview .source-text { padding-inline: .14rem; }
+}

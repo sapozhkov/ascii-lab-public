@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A cruiser crosses a canyon at 100 km/h. A bump shortens the strip of chrome on the fork. At the rear tyre, slashes break into tiny rings of spray.">
+  <title>Motorcycle Ride | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+  <style>@media(max-width:390px){.scene--source .source-preview{font-size:clamp(11px,3.44vw,13.4px)}}</style>
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../index.html">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="A bearded rider on a red cruiser passes sandstone cliffs in warm light">
+      <div class="scene-copy">
+        <span class="number">13</span>
+        <h1>Motorcycle Ride</h1>
+        <p>A cruiser crosses a canyon at 100 km/h. A bump shortens the strip of chrome on the fork. At the rear tyre, slashes break into tiny rings of spray.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/13-motorcycle-ride/front.py#L27" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">27</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">fork_mm</span><span class="source-token--operator">(</span>axle<span class="source-token--operator">,</span> body<span class="source-token--operator">,</span> pitch<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">28</span><span class="source-text">    arm <span class="source-token--operator">=</span> <span class="source-token--number">0.81</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">29</span><span class="source-text">    mount <span class="source-token--operator">=</span> body <span class="source-token--operator">+</span> arm <span class="source-token--operator">*</span> pitch</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">30</span><span class="source-text">    rise <span class="source-token--operator">=</span> axle <span class="source-token--operator">-</span> mount</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">31</span><span class="source-text">    rake <span class="source-token--operator">=</span> np<span class="source-token--operator">.</span><span class="source-token--function">radians</span><span class="source-token--operator">(</span><span class="source-token--number">30</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">32</span><span class="source-text">    <span class="source-token--keyword">return</span> <span class="source-token--number">1000</span> <span class="source-token--operator">*</span> rise <span class="source-token--operator">/</span> np<span class="source-token--operator">.</span><span class="source-token--function">cos</span><span class="source-token--operator">(</span>rake<span class="source-token--operator">)</span></span></span></code></pre>
+          </a>
+
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/13-motorcycle-ride/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/DhNv-a6hcOM/">Watch on Instagram</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

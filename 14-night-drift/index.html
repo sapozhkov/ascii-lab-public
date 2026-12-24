@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A yellow RX-7 slides through a wet bend. As the camera swings behind it, two red lines of punctuation trace the path of the tail lights.">
+  <title>Night Drift | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="release.css">
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../index.html">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="A yellow ASCII Mazda RX-7 sliding through a wet bend, with twin red trails behind it and steering code below.">
+      <div class="scene-copy">
+        <span class="number">14</span>
+        <h1>Night Drift</h1>
+        <p>A yellow RX-7 slides through a wet bend. As the camera swings behind it, two red lines of punctuation trace the path of the tail lights.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/14-night-drift/render.py" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">130</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">lamp_trails</span><span class="source-token--operator">(</span>t<span class="source-token--operator">,</span> life<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">131</span><span class="source-text">    age <span class="source-token--operator">=</span> np<span class="source-token--operator">.</span><span class="source-token--function">arange</span><span class="source-token--operator">(</span>life<span class="source-token--operator">,</span> <span class="source-token--operator">-</span><span class="source-token--number">1</span><span class="source-token--operator">,</span> <span class="source-token--operator">-</span><span class="source-token--number">1</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">132</span><span class="source-text">    xyz <span class="source-token--operator">=</span> <span class="source-token--function">list</span><span class="source-token--operator">(</span><span class="source-token--function">map</span><span class="source-token--operator">(</span>pair<span class="source-token--operator">,</span> t <span class="source-token--operator">-</span> age<span class="source-token--operator">)</span><span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">133</span><span class="source-text">    a <span class="source-token--operator">=</span> age <span class="source-token--operator">*</span> np<span class="source-token--operator">.</span>pi <span class="source-token--operator">/</span> <span class="source-token--operator">(</span><span class="source-token--number">2</span> <span class="source-token--operator">*</span> life<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">134</span><span class="source-text">    fade <span class="source-token--operator">=</span> np<span class="source-token--operator">.</span><span class="source-token--function">cos</span><span class="source-token--operator">(</span>a<span class="source-token--operator">)</span> <span class="source-token--operator">**</span> <span class="source-token--number">2</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">135</span><span class="source-text">    <span class="source-token--keyword">return</span> np<span class="source-token--operator">.</span><span class="source-token--function">array</span><span class="source-token--operator">(</span>xyz<span class="source-token--operator">)</span><span class="source-token--operator">,</span> fade</span></span></code></pre>
+          </a>
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/14-night-drift/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/DhS5k7AB7M9/">Watch on Instagram</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

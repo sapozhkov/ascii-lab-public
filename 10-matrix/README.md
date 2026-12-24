@@ -1,6 +1,6 @@
 # 10 · Matrix Corridor
 
-[Watch on Instagram](https://www.instagram.com/reel/Dg0t65YtM8R/) · [Scene page](https://sapozhkov.github.io/ascii-lab-public/10-matrix/) · [Explore the model](https://sapozhkov.github.io/ascii-lab-public/10-matrix/model.html)
+[Watch on Instagram](https://www.instagram.com/reel/Dg0t65YtM8R/) · [Scene page](https://sapozhkov.github.io/ascii-lab-public/10-matrix/)
 
 Three figures and a hotel corridor turn into falling glyphs. The renderer reproduces the procedural corridor segment of the Instagram reel. The 12-second export starts where the reel cuts to the corridor. The reel-only opening portrait and soundtrack are outside this source release.
 
@@ -10,7 +10,6 @@ Three figures and a hotel corridor turn into falling glyphs. The renderer reprod
 | --- | --- |
 | [matrix.py](matrix.py) | Command-line entry point and the corridor edit. |
 | [Scene modules](scenes/matrix/) | Room geometry, motion capture, lighting, and the reveal shader. |
-| [Model page](model.html) | Shaded geometry and ASCII output sampled on the same timeline. |
 
 ## Run the renderer
 
