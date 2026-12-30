@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A window lights up in a ruin. The glow spreads across the stone as the towers appear above the lake.">
+  <title>Castle Reveal | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../index.html">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="A castle with amber windows and three lantern boats on a blue lake at night">
+      <div class="scene-copy">
+        <span class="number">18</span>
+        <h1>Castle Reveal</h1>
+        <p>A window lights up in a ruin. The glow spreads across the stone as the towers appear above the lake.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/18-castle-reveal/scenes/castle_lake/second/veil.py#L22-L27" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">22</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">reveal</span><span class="source-token--operator">(</span>age<span class="source-token--operator">,</span> depth<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">23</span><span class="source-text">    sharp <span class="source-token--operator">=</span> np<span class="source-token--operator">.</span><span class="source-token--function">exp</span><span class="source-token--operator">(</span><span class="source-token--operator">-</span>depth<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">24</span><span class="source-text">    phase <span class="source-token--operator">=</span> <span class="source-token--operator">(</span>age <span class="source-token--operator">+</span> <span class="source-token--number">0.19</span><span class="source-token--operator">)</span> <span class="source-token--operator">/</span> <span class="source-token--number">0.48</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">25</span><span class="source-text">    light <span class="source-token--operator">=</span> <span class="source-token--function">smooth</span><span class="source-token--operator">(</span>phase<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">26</span><span class="source-text">    glow <span class="source-token--operator">=</span> light <span class="source-token--operator">*</span> <span class="source-token--operator">(</span><span class="source-token--number">1</span> <span class="source-token--operator">-</span> sharp<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">27</span><span class="source-text">    <span class="source-token--keyword">return</span> light<span class="source-token--operator">,</span> sharp<span class="source-token--operator">,</span> glow</span></span></code></pre>
+          </a>
+
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/18-castle-reveal/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/DhgkGd-g5Ln/">Watch on Instagram</a>
+
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

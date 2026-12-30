@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One window stays lit. Its neighbours light up in a chain that spells out 2027.">
+  <title>Your Window | ASCII Lab</title>
+  <link rel="stylesheet" href="../site.css">
+
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="../index.html">ASCII Lab gallery</a>
+    <article class="scene scene--source">
+      <img src="preview.webp" width="540" height="960" alt="Golden apartment windows spelling 2027 against a snowy blue courtyard">
+      <div class="scene-copy">
+        <span class="number">20</span>
+        <h1>Your Window</h1>
+        <p>One window stays lit. Its neighbours light up in a chain that spells out 2027.</p>
+        <div class="scene-cards scene-cards--listing">
+          <a class="scene-card scene-card--source" href="https://github.com/sapozhkov/ascii-lab-public/blob/main/20-your-window/scenes/your_window/snow.py#L114-L119" aria-label="View source code on GitHub">
+            <span class="scene-card-header">
+              <span>Source code</span><strong>View on GitHub</strong>
+            </span>
+            <pre class="source-preview"><code><span class="source-line"><span class="source-line-number" aria-hidden="true">114</span><span class="source-text"><span class="source-token--keyword">def</span> <span class="source-token--function">light_step</span><span class="source-token--operator">(</span>level<span class="source-token--operator">,</span> target<span class="source-token--operator">)</span><span class="source-token--operator">:</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">115</span><span class="source-text">    dt <span class="source-token--operator">=</span> <span class="source-token--number">1</span> <span class="source-token--operator">/</span> <span class="source-token--constant">FPS</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">116</span><span class="source-text">    lag <span class="source-token--operator">=</span> <span class="source-token--number">0.065</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">117</span><span class="source-text">    gain <span class="source-token--operator">=</span> <span class="source-token--number">1</span> <span class="source-token--operator">-</span> np<span class="source-token--operator">.</span><span class="source-token--function">exp</span><span class="source-token--operator">(</span><span class="source-token--operator">-</span>dt <span class="source-token--operator">/</span> lag<span class="source-token--operator">)</span></span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">118</span><span class="source-text">    gap <span class="source-token--operator">=</span> target <span class="source-token--operator">-</span> level</span></span>
+<span class="source-line"><span class="source-line-number" aria-hidden="true">119</span><span class="source-text">    <span class="source-token--keyword">return</span> level <span class="source-token--operator">+</span> gain <span class="source-token--operator">*</span> gap</span></span></code></pre>
+          </a>
+
+        </div>
+        <nav class="actions" aria-label="Scene links">
+          <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/20-your-window/README.md#run-the-renderer">How to run</a>
+          <a href="https://www.instagram.com/reel/DhlPDvVgxlS/">Watch on Instagram</a>
+
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

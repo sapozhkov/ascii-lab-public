@@ -1,0 +1,41 @@
+--- train.cpp
++++ train.cpp
+@@ -501,6 +501,7 @@
+ #ifdef BLANKET
+ #include "blanket.h"
+ #endif
++#include "grove.h"
+ #include "light.h"
+ struct Puff{V pos;float radius,opacity,kind;};
+ vector<Puff> clouds;
+@@ -667,10 +668,14 @@
+ #ifdef LANDING
+  if(shot==3)castSnow();
+ #endif
++ if(shot==3&&woods::isolate!=1)woods::draw();
+  for(int y=0;y<L;y++)for(int x=0;x<W;x++){
+   int i=y*W+x;
++  if(shot==3&&woods::isolate!=1&&woods::depth[i]>zbuf[i]){
++   out[i]=woods::rgb[i];zbuf[i]=woods::depth[i];continue;
++  }
+   if(zbuf[i]==0){
+-   out[i]=background(x,y);continue;
++   out[i]=shot==3&&woods::isolate!=1?woods::valley(x,y):background(x,y);continue;
+   }
+   float d=1/zbuf[i];
+   V p=eye+front*d+rightward*((x-W*.5f-shiftX)*d/(W*F))+up*((horizon*W-y)*d/(W*F));
+@@ -713,3 +718,14 @@
+  }
+  return count;
+ }
++
++extern "C" void clean(float t,C*out,int pass){
++ station=start+t*10;seconds=t/2;camera(t);
++ fill_n(zbuf,N,0.f);fill_n(lampmap,cone*cone,0.f);
++ lamp={0,0,-100};heading={0,0,-1};
++ if(pass==2)woods::draw();
++ for(int y=0;y<L;y++)for(int x=0;x<W;x++){
++  int i=y*W+x;
++  out[i]=pass==1?background(x,y):pass==2&&woods::depth[i]>0?woods::rgb[i]:woods::valley(x,y);
++ }
++}
