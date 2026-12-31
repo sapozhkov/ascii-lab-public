@@ -1,10 +1,23 @@
 # 14 · Night Drift
 
-[Watch on Instagram](https://www.instagram.com/reel/DhS5k7AB7M9/) · [Scene page](https://sapozhkov.github.io/ascii-lab-public/14-night-drift/)
+[Watch on Instagram](https://www.instagram.com/reel/DhS5k7AB7M9/) · [Scene page](https://sapozhkov.github.io/ascii-lab-public/14-night-drift/) · [Photos](#photos)
 
 A yellow RX-7 slides through a wet bend. As the camera swings behind it, two red lines of punctuation trace the path of the tail lights.
 
 ![A yellow ASCII Mazda RX-7 sliding through a wet bend, with twin red trails behind it and steering code below.](preview.webp)
+
+## Photos
+
+<p>
+  <a href="photos/drift.jpg"><img src="photos/drift.webp" width="23%" alt="Two red trails curve across wet asphalt behind a yellow RX-7."></a>
+  <a href="photos/wheel.jpg"><img src="photos/wheel.webp" width="23%" alt="Gold and white characters pick out the spokes of a wheel beneath a yellow fender."></a>
+  <a href="photos/brake-lights.jpg"><img src="photos/brake-lights.webp" width="23%" alt="Four red brake lights reflect in the road behind the car."></a>
+  <a href="photos/streetlight.jpg"><img src="photos/streetlight.webp" width="23%" alt="A yellow RX-7 in profile, lit by a single amber streetlight."></a>
+</p>
+
+Select a photo to open the original 1080 × 1440 JPEG from the [Night Drift photo post](https://www.instagram.com/p/DheM22wCJ9T/). These four compositions were rendered separately from the opening shot. The [scene page](https://sapozhkov.github.io/ascii-lab-public/14-night-drift/#photos) displays them in a gallery.
+
+## Source code
 
 | File | What it does |
 | --- | --- |

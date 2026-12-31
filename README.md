@@ -33,7 +33,7 @@ Each reel's README shows how to play the animation in a terminal, export a PNG f
     <td align="center">
       <a href="14-night-drift/"><img src="14-night-drift/gallery.webp" width="144" height="144" alt="A yellow ASCII Mazda RX-7 sliding through a wet bend with twin red trails behind it."></a><br>
       <a href="14-night-drift/"><strong>14 · Night Drift</strong></a><br>
-      <a href="14-night-drift/">Code</a>
+      <a href="14-night-drift/">Code&nbsp;and&nbsp;photos</a>
     </td>
     <td align="center">
       <a href="13-motorcycle-ride/"><img src="13-motorcycle-ride/gallery.webp" width="144" height="144" alt="A bearded rider on a red cruiser passes sandstone cliffs in warm light"></a><br>

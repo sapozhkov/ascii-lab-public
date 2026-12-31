@@ -7,6 +7,7 @@
   <title>Night Drift | ASCII Lab</title>
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="release.css">
+  <script defer src="photos.js"></script>
 </head>
 <body>
   <main class="shell">
@@ -29,6 +30,26 @@
 <span class="source-line"><span class="source-line-number" aria-hidden="true">134</span><span class="source-text">    fade <span class="source-token--operator">=</span> np<span class="source-token--operator">.</span><span class="source-token--function">cos</span><span class="source-token--operator">(</span>a<span class="source-token--operator">)</span> <span class="source-token--operator">**</span> <span class="source-token--number">2</span></span></span>
 <span class="source-line"><span class="source-line-number" aria-hidden="true">135</span><span class="source-text">    <span class="source-token--keyword">return</span> np<span class="source-token--operator">.</span><span class="source-token--function">array</span><span class="source-token--operator">(</span>xyz<span class="source-token--operator">)</span><span class="source-token--operator">,</span> fade</span></span></code></pre>
           </a>
+          <section id="photos" class="scene-card photo-card" aria-labelledby="photo-heading">
+            <div class="scene-card-header">
+              <span id="photo-heading">Photos</span>
+              <a class="photo-open" href="photos/drift.jpg"><strong>Open gallery</strong></a>
+            </div>
+            <div class="photo-strip">
+              <a href="photos/drift.jpg" data-title="Light trails" aria-label="Open photo 1 of 4, Light trails">
+                <img src="photos/drift.webp" width="324" height="432" alt="Two red trails curve across wet asphalt behind a yellow RX-7.">
+              </a>
+              <a href="photos/wheel.jpg" data-title="The wheel" aria-label="Open photo 2 of 4, The wheel">
+                <img src="photos/wheel.webp" width="324" height="432" alt="Gold and white characters pick out the spokes of a wheel beneath a yellow fender.">
+              </a>
+              <a href="photos/brake-lights.jpg" data-title="Brake lights" aria-label="Open photo 3 of 4, Brake lights">
+                <img src="photos/brake-lights.webp" width="324" height="432" alt="Four red brake lights reflect in the road behind the car.">
+              </a>
+              <a href="photos/streetlight.jpg" data-title="Under the streetlight" aria-label="Open photo 4 of 4, Under the streetlight">
+                <img src="photos/streetlight.webp" width="324" height="432" alt="A yellow RX-7 in profile, lit by a single amber streetlight.">
+              </a>
+            </div>
+          </section>
         </div>
         <nav class="actions" aria-label="Scene links">
           <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/14-night-drift/README.md#run-the-renderer">How to run</a>
@@ -36,6 +57,23 @@
         </nav>
       </div>
     </article>
+    <dialog class="photo-viewer" aria-labelledby="photo-title">
+      <header>
+        <div class="photo-heading" aria-live="polite" aria-atomic="true">
+          <span class="photo-position"></span>
+          <h2 id="photo-title"></h2>
+        </div>
+        <button type="button" aria-label="Close gallery" data-close autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </header>
+      <div class="photo-stage">
+        <img width="1080" height="1440" alt="">
+      </div>
+      <footer>
+        <a class="photo-original" target="_blank" rel="noopener">Original JPEG <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M7 6h11v11"/></svg></a>
+        <button type="button" aria-label="Previous photo" data-prev><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="Next photo" data-next><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </footer>
+    </dialog>
   </main>
 </body>
 </html>
