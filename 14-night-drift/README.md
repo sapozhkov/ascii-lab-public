@@ -9,13 +9,14 @@ A yellow RX-7 slides through a wet bend. As the camera swings behind it, two red
 ## Photos
 
 <p>
-  <a href="photos/drift.jpg"><img src="photos/drift.webp" width="23%" alt="Two red trails curve across wet asphalt behind a yellow RX-7."></a>
-  <a href="photos/wheel.jpg"><img src="photos/wheel.webp" width="23%" alt="Gold and white characters pick out the spokes of a wheel beneath a yellow fender."></a>
-  <a href="photos/brake-lights.jpg"><img src="photos/brake-lights.webp" width="23%" alt="Four red brake lights reflect in the road behind the car."></a>
-  <a href="photos/streetlight.jpg"><img src="photos/streetlight.webp" width="23%" alt="A yellow RX-7 in profile, lit by a single amber streetlight."></a>
+  <a href="photos/drift.jpg"><img src="photos/drift.webp" width="18%" alt="Two red trails curve across wet asphalt behind a yellow RX-7."></a>
+  <a href="photos/wheel.jpg"><img src="photos/wheel.webp" width="18%" alt="Gold and white characters pick out the spokes of a wheel beneath a yellow fender."></a>
+  <a href="photos/brake-lights.jpg"><img src="photos/brake-lights.webp" width="18%" alt="Four red brake lights reflect in the road behind the car."></a>
+  <a href="photos/streetlight.jpg"><img src="photos/streetlight.webp" width="18%" alt="A yellow RX-7 in profile, lit by a single amber streetlight."></a>
+  <a href="photos/headlights.jpg"><img src="photos/headlights.webp" width="18%" alt="A yellow Mazda RX-7 turns toward the viewer, its raised headlights reflected in two gold streaks on wet asphalt."></a>
 </p>
 
-Select a photo to open the original 1080 × 1440 JPEG from the [Night Drift photo post](https://www.instagram.com/p/DheM22wCJ9T/). These four compositions were rendered separately from the opening shot. The [scene page](https://sapozhkov.github.io/ascii-lab-public/14-night-drift/#photos) displays them in a gallery.
+Select a photo to open the 1080 × 1440 JPEG. The first four prints appeared in the [Night Drift photo post](https://www.instagram.com/p/DheM22wCJ9T/). The fifth, *Headlights*, is an ASCII print of an AI-assisted illustration based on the front view at 7.27 seconds. [Browse all five prints](https://sapozhkov.github.io/ascii-lab-public/14-night-drift/#photos).
 
 ## Source code
 

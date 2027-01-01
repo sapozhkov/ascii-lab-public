@@ -2,7 +2,7 @@
   .scene-cards--listing .source-preview .source-text { padding-inline: .14rem; }
 }
 
-/* Keep the four 3:4 prints inside the release's existing card grid. */
+/* Keep the 3:4 prints inside the release's existing card grid. */
 .photo-card {
   display: flex;
   flex-direction: column;
@@ -14,7 +14,7 @@
 .photo-strip {
   display: grid;
   flex: 1;
-  grid-template-columns: repeat(4, minmax(0, 5.625rem));
+  grid-template-columns: repeat(5, minmax(0, 5.625rem));
   gap: .375rem;
   align-items: center;
   justify-content: space-evenly;
